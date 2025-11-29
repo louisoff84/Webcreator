@@ -3,52 +3,165 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WebCreator</title>
+    <title>WebCreator Local - Éditeur + IA Débogage</title>
     <style>
         /* --- DESIGN GLOBAL --- */
-        body { margin: 0; display: flex; flex-direction: column; height: 100vh; background-color: #121212; color: #e0e0e0; font-family: sans-serif; overflow: hidden; }
+        body { 
+            margin: 0; 
+            display: flex; 
+            flex-direction: column; 
+            height: 100vh; 
+            background-color: #121212; 
+            color: #e0e0e0; 
+            font-family: sans-serif; 
+            overflow: hidden; 
+        }
         
         /* --- HEADER --- */
-        header { background-color: #1f1f1f; padding: 0 20px; height: 50px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #333; }
-        h1 { font-size: 1rem; color: #fff; margin: 0; }
-        .tag { background:#007acc; font-size:0.7rem; padding:2px 6px; border-radius:4px; margin-left:10px; }
+        header { 
+            background-color: #1f1f1f; 
+            padding: 0 20px; 
+            height: 50px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            border-bottom: 1px solid #333; 
+        }
+        h1 { 
+            font-size: 1rem; 
+            color: #fff; 
+            margin: 0; 
+        }
+        .tag { 
+            background:#007acc; 
+            font-size:0.7rem; 
+            padding:2px 6px; 
+            border-radius:4px; 
+            margin-left:10px; 
+        }
         
         /* BOUTONS */
-        .btn { background: #333; color: white; border: 1px solid #555; padding: 6px 12px; cursor: pointer; border-radius: 4px; font-size: 0.8rem; margin-left: 5px; }
-        .btn:hover { background: #444; }
-        .btn-save { background: #28a745; border-color: #28a745; }
-        .btn-imgur { background: #5d46c2; border-color: #5d46c2; } /* Couleur Imgur */
-        .btn-imgur:hover { background: #4a37a0; }
+        .btn { 
+            background: #333; 
+            color: white; 
+            border: 1px solid #555; 
+            padding: 6px 12px; 
+            cursor: pointer; 
+            border-radius: 4px; 
+            font-size: 0.8rem; 
+            margin-left: 5px; 
+            transition: background 0.2s;
+        }
+        .btn:hover { 
+            background: #444; 
+        }
+        .btn-save { 
+            background: #28a745; 
+            border-color: #28a745; 
+        }
+        .btn-save:hover { 
+            background: #218838; 
+        }
+        .btn-imgur { 
+            background: #5d46c2; 
+            border-color: #5d46c2; 
+        }
+        .btn-imgur:hover { 
+            background: #4a37a0; 
+        }
 
         /* --- LAYOUT --- */
-        .main-container { display: flex; flex-direction: column; height: calc(100vh - 50px); }
-        .editors { display: flex; height: 50%; border-bottom: 4px solid #333; }
-        .editor-box { flex: 1; display: flex; flex-direction: column; border-right: 1px solid #333; min-width: 0; }
-        .editor-box:last-child { border-right: none; }
+        .main-container { 
+            display: flex; 
+            flex-direction: column; 
+            height: calc(100vh - 50px); 
+        }
+        .editors { 
+            display: flex; 
+            height: 50%; 
+            border-bottom: 4px solid #333; 
+        }
+        .editor-box { 
+            flex: 1; 
+            display: flex; 
+            flex-direction: column; 
+            border-right: 1px solid #333; 
+            min-width: 0; 
+        }
+        .editor-box:last-child { 
+            border-right: none; 
+        }
         
-        .editor-label { background: #1e1e1e; padding: 5px 10px; font-size: 0.75rem; font-weight: bold; color: #aaa; border-bottom: 1px solid #333; display: flex; justify-content: space-between; }
-        .lbl-html { color: #e34c26; } .lbl-css { color: #563d7c; } .lbl-js { color: #f1e05a; }
+        .editor-label { 
+            background: #1e1e1e; 
+            padding: 5px 10px; 
+            font-size: 0.75rem; 
+            font-weight: bold; 
+            color: #aaa; 
+            border-bottom: 1px solid #333; 
+            display: flex; 
+            justify-content: space-between; 
+        }
+        .lbl-html { 
+            color: #e34c26; 
+        } 
+        .lbl-css { 
+            color: #563d7c; 
+        } 
+        .lbl-js { 
+            color: #f1e05a; 
+        }
 
-        textarea { flex: 1; background-color: #141414; color: #dcdcdc; border: none; padding: 10px; font-family: 'Consolas', monospace; font-size: 14px; resize: none; outline: none; line-height: 1.4; }
+        textarea { 
+            flex: 1; 
+            background-color: #141414; 
+            color: #dcdcdc; 
+            border: none; 
+            padding: 10px; 
+            font-family: 'Consolas', monospace; 
+            font-size: 14px; 
+            resize: none; 
+            outline: none; 
+            line-height: 1.4; 
+        }
 
-        .preview { flex: 1; background-color: white; position: relative; }
-        iframe { width: 100%; height: 100%; border: none; display: block; }
-        .preview-label { position: absolute; top: 0; right: 0; background: rgba(0,0,0,0.5); color: white; padding: 5px 10px; font-size: 0.7rem; pointer-events: none; }
+        .preview { 
+            flex: 1; 
+            background-color: white; 
+            position: relative; 
+        }
+        iframe { 
+            width: 100%; 
+            height: 100%; 
+            border: none; 
+            display: block; 
+            background-color: white; /* Assure que le fond est blanc */
+        }
+        .preview-label { 
+            position: absolute; 
+            top: 0; 
+            right: 0; 
+            background: rgba(0,0,0,0.5); 
+            color: white; 
+            padding: 5px 10px; 
+            font-size: 0.7rem; 
+            pointer-events: none; 
+        }
     </style>
 </head>
 <body>
 
     <header>
         <div style="display:flex; align-items:center;">
-            <h1>WebCreator</h1>
-            <span class="tag">IMGUR API</span>
+            <h1>WebCreator Local</h1>
+            <span class="tag">100% OFFLINE</span>
         </div>
         <div>
             <input type="file" id="fileInput" accept="image/*" style="display: none;" onchange="uploadToImgur(this)">
             
-            <button class="btn btn-imgur" onclick="document.getElementById('fileInput').click()">📷 Ajouter une Image</button>
-            <button class="btn" onclick="resetAll()">🗑️ Reset</button>
-            <button class="btn btn-save" onclick="downloadProject()">💾 Exporter</button>
+            <button class="btn btn-imgur" onclick="document.getElementById('fileInput').click()">📷 Ajouter Image (Imgur)</button>
+            <button class="btn" onclick="resetAll()">🗑️ Réinitialiser</button>
+            <button class="btn btn-save" onclick="downloadProject()">💾 Exporter le Site</button>
         </div>
     </header>
 
@@ -60,24 +173,24 @@
             </div>
             <div class="editor-box">
                 <div class="editor-label"><span class="lbl-css">CSS</span> <span>#</span></div>
-                <textarea id="cssCode" placeholder="/* CSS */" spellcheck="false"></textarea>
+                <textarea id="cssCode" placeholder="/* Style CSS */" spellcheck="false"></textarea>
             </div>
             <div class="editor-box">
                 <div class="editor-label"><span class="lbl-js">JS</span> <span>{}</span></div>
-                <textarea id="jsCode" placeholder="// JavaScript" spellcheck="false"></textarea>
+                <textarea id="jsCode" placeholder="// Logique JavaScript" spellcheck="false"></textarea>
             </div>
         </div>
 
         <div class="preview">
-            <span class="preview-label">Aperçu</span>
+            <span class="preview-label">RÉSULTAT EN DIRECT</span>
             <iframe id="resultFrame"></iframe>
         </div>
     </div>
 
     <script>
         // ---------------- CONFIGURATION IMGUR ----------------
-        // REMPLACE CECI PAR TON PROPRE CLIENT ID OBTENU CHEZ IMGUR
-        // Sinon ça risque de ne pas marcher si la clé démo est bloquée.
+        // REMPLACE CECI PAR TON PROPRE CLIENT ID OBTENU VIA l'API Imgur
+        // Cette clé de démonstration peut être limitée en débit.
         const IMGUR_CLIENT_ID = "e2d634960305886"; 
         // -----------------------------------------------------
 
@@ -92,8 +205,9 @@
             if (!file) return;
 
             // Feedback utilisateur
-            const originalText = document.querySelector('.btn-imgur').innerText;
-            document.querySelector('.btn-imgur').innerText = "⏳ Envoi en cours...";
+            const uploadButton = document.querySelector('.btn-imgur');
+            const originalText = uploadButton.innerText;
+            uploadButton.innerText = "⏳ Envoi en cours...";
 
             const formData = new FormData();
             formData.append("image", file);
@@ -109,26 +223,26 @@
             .then(result => {
                 if (result.success) {
                     const link = result.data.link;
-                    // On insère la balise IMG directement dans le code HTML
-                    insertAtCursor(htmlInput, `<img src="${link}" alt="Image Imgur" width="200" />\n`);
+                    // Insère la balise IMG directement dans le code HTML
+                    insertAtCursor(htmlInput, `<img src="${link}" alt="Image Imgur" style="max-width: 100%; height: auto;" />\n`);
                     update(); // Met à jour l'aperçu
-                    alert("Image ajoutée avec succès !");
+                    alert("Image ajoutée avec succès : " + link);
                 } else {
-                    alert("Erreur Imgur : " + (result.data.error || "Inconnue"));
+                    alert("Erreur Imgur : " + (result.data.error || "Clé Client ID non valide ou limite atteinte."));
                 }
             })
             .catch(error => {
                 console.error("Erreur:", error);
-                alert("Erreur de connexion à Imgur.");
+                alert("Erreur de connexion à l'API Imgur. Vérifie ta connexion.");
             })
             .finally(() => {
                 // Remettre le bouton normal
-                document.querySelector('.btn-imgur').innerText = originalText;
+                uploadButton.innerText = originalText;
                 inputElement.value = ""; // Reset l'input
             });
         }
 
-        // Petit utilitaire pour insérer du texte là où est le curseur dans le textarea
+        // Utilitaire pour insérer du texte là où est le curseur
         function insertAtCursor(myField, myValue) {
             if (document.selection) {
                 myField.focus();
@@ -140,47 +254,80 @@
                 myField.value = myField.value.substring(0, startPos)
                     + myValue
                     + myField.value.substring(endPos, myField.value.length);
+                myField.selectionStart = startPos + myValue.length;
+                myField.selectionEnd = startPos + myValue.length;
+                myField.focus();
             } else {
                 myField.value += myValue;
             }
         }
 
+        // Fonction principale de mise à jour et de sauvegarde
         function update() {
             const html = htmlInput.value;
             const css = `<style>${cssInput.value}</style>`;
             const js = `<script>${jsInput.value}<\/script>`;
+            
+            // Écrit le contenu complet dans l'iframe
             frame.open();
             frame.write(html + css + js);
             frame.close();
             
+            // Sauvegarde automatique en localStorage
             localStorage.setItem('lh_html', htmlInput.value);
             localStorage.setItem('lh_css', cssInput.value);
             localStorage.setItem('lh_js', jsInput.value);
         }
 
+        // Fonction pour télécharger le fichier final combiné
         function downloadProject() {
-            const fullCode = `<!DOCTYPE html><html><head><style>${cssInput.value}</style></head><body>${htmlInput.value}<script>${jsInput.value}<\/script></body></html>`;
+            const fullCode = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Mon Site Web Exporté</title>
+    <style>
+        ${cssInput.value}
+    </style>
+</head>
+<body>
+    ${htmlInput.value}
+    <script>
+        ${jsInput.value}
+    <\/script>
+</body>
+</html>`;
+            
             const blob = new Blob([fullCode], { type: 'text/html' });
             const link = document.createElement('a');
             link.href = window.URL.createObjectURL(blob);
-            link.download = 'site_avec_images.html';
+            link.download = 'mon_site_complet.html';
             link.click();
         }
 
+        // Effacer et remettre les valeurs par défaut
         function resetAll() {
-            if(confirm('Tout effacer ?')) {
-                htmlInput.value = ""; cssInput.value = ""; jsInput.value = "";
+            if(confirm('Voulez-vous vraiment effacer tout le travail ?')) {
+                htmlInput.value = '<div class="container">\n  <h1>Bonjour le Monde</h1>\n  <button onclick="saluer()">Clique ici</button>\n</div>';
+                cssInput.value = 'body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #eee; }\n.container { padding: 30px; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }\nbutton { padding: 10px 15px; background: #007acc; color: white; border: none; border-radius: 5px; cursor: pointer; }';
+                jsInput.value = 'function saluer() {\n  alert("Le site est en ligne localement !");\n}';
                 update();
             }
         }
 
+        // Chargement initial (récupération de la sauvegarde)
         window.onload = function() {
-            htmlInput.value = localStorage.getItem('lh_html') || "<h1>Test Image</h1>\n<p>Clique sur 'Ajouter une Image' en haut.</p>";
-            cssInput.value = localStorage.getItem('lh_css') || "body { font-family: sans-serif; padding: 20px; text-align: center; } img { border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }";
-            jsInput.value = localStorage.getItem('lh_js') || "";
+            // Tente de récupérer les données sauvegardées
+            htmlInput.value = localStorage.getItem('lh_html') || '<div class="container">\n  <h1>Bonjour le Monde</h1>\n  <button onclick="saluer()">Clique ici</button>\n</div>';
+            cssInput.value = localStorage.getItem('lh_css') || 'body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #eee; }\n.container { padding: 30px; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }\nbutton { padding: 10px 15px; background: #007acc; color: white; border: none; border-radius: 5px; cursor: pointer; }';
+            jsInput.value = localStorage.getItem('lh_js') || 'function saluer() {\n  alert("Le site est en ligne localement !");\n}';
+            
+            // Met à jour l'aperçu avec le contenu chargé
             update();
         };
 
+        // Écouteurs d'événements (mise à jour en temps réel)
         htmlInput.addEventListener('input', update);
         cssInput.addEventListener('input', update);
         jsInput.addEventListener('input', update);
